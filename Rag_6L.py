@@ -68,17 +68,6 @@ def load_and_process_documents(csv_path):
     return processed_docs
 
 
-# def create_milvus_collection(client, collection_name, dimension=384):
-#     """Create or recreate Milvus collection."""
-#     if client.has_collection(collection_name=collection_name):
-#         client.drop_collection(collection_name=collection_name)
-
-#     client.create_collection(
-#         collection_name=collection_name,
-#         dimension=dimension,
-#         # Using default COSINE similarity metric
-#     )
-#     print(f"Milvus collection '{collection_name}' created!")
 
 def create_milvus_collection(client, collection_name, dimension=GEMINI_EMBEDDING_DIMENSION):
     """Create or recreate Milvus collection."""
@@ -110,36 +99,6 @@ def normalize_embedding(emb):
     return out
 
 
-
-# # 2. Add error handling
-# def insert_documents_to_milvus(client, collection_name, documents, embedding_model):
-#     data = []
-
-#     for idx, doc in enumerate(documents):
-#         if idx % 100 == 0:
-#             print(f"Processing document {idx}/{len(documents)}...")
-
-#         raw_embedding = embedding_model.encode_queries(doc.page_content)
-
-#         # ✅ normalize to list[float]
-#         embedding = normalize_embedding(raw_embedding)
-
-#         if len(embedding) != GEMINI_EMBEDDING_DIMENSION:
-#             raise ValueError(
-#                 f"Dim mismatch: got {len(embedding)} expected {GEMINI_EMBEDDING_DIMENSION}"
-#             )
-
-#         entry = {
-#             "id": idx,
-#             "vector": embedding,
-#             "text": doc.page_content,
-#             "image_path": doc.metadata.get("image_path", "")
-#         }
-#         data.append(entry)
-
-#     result = client.insert(collection_name=collection_name, data=data)
-#     print(f"Inserted {result['insert_count']} documents into Milvus!")
-#     return result
 
 from tqdm import tqdm
 
