@@ -1,0 +1,64 @@
+# =========================
+# Ignore everything by default
+# =========================
+*
+
+# =========================
+# Allow only selected files
+# =========================
+!.gitignore
+!README.md
+!requirements.txt
+!api.py
+!ui.py
+!Rag_6L.py
+
+# If you want to push other python files
+!*.py
+
+# If you want a folder like src/ or utils/
+!src/
+!src/**
+!utils/
+!utils/**
+
+# =========================
+# Always ignore secrets & env
+# =========================
+.env
+.env.*
+venv/
+
+# =========================
+# Ignore notebooks & checkpoints
+# =========================
+.ipynb_checkpoints/
+*.ipynb
+
+# =========================
+# Ignore large models/checkpoints/db
+# =========================
+*.db
+*.faiss
+*.pkl
+*.bin
+*.pt
+*.pth
+*.safetensors
+
+milvus_store/
+bangles_lora_output/
+weights/
+llama-model/
+my-model/
+faiss_jewellery_db/
+multimodal_clip_vectorstore/
+
+# =========================
+# Ignore misc files
+# =========================
+*.pdf
+*.xlsx
+*.png
+*.json
+*.csv
